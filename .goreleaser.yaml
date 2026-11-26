@@ -1,0 +1,15 @@
+version: 2
+
+builds:
+  - env: [CGO_ENABLED=0]
+    goos: [linux]
+    goarch: [amd64, arm64]
+    flags: [-trimpath]
+    ldflags: [-s -w]
+
+kos:
+  - repositories: [ghcr.io/wantguns/cert-manager-webhook-porkbun]
+    tags: ["{{ .Tag }}"]
+    bare: true
+    platforms: [linux/amd64, linux/arm64]
+    creation_time: "{{ .CommitTimestamp }}"
